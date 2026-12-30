@@ -1,0 +1,34 @@
+---
+spn:
+  version: "1.4.0"
+  matrix: [flavor]
+  filename: "themes/sp_night_{{ .Flavor }}.conf"
+---
+# SP Night — {{ .FlavorLabel }}
+# {{ .FlavorDesc }}
+#
+# Generated from the SP Night palette — do not edit by hand.
+# {{ .Repo }}
+#
+# install: {{ .Install }}
+# enable:  {{ .Activate }}
+
+# Text and surfaces. The gutter takes the background, so no stripe runs down the
+# side of the list. The preview window inherits from these.
+--color=dark
+--color=fg:{{ .R.ui.fg }},bg:{{ .R.ui.bg }},gutter:{{ .R.ui.bg }}
+--color=selected-bg:{{ .R.ui.line }}
+--color=fg+:{{ .R.ui.fg_bright }},bg+:{{ .R.ui.selection }}
+
+# A match is the same colour as a search hit in every other port, and the one on
+# the current line takes the signature colour.
+--color=hl:{{ .R.ui.match }},hl+:{{ .R.ui.accent }}
+
+# Where you type and where you point.
+--color=query:{{ .R.ui.fg }},prompt:{{ .R.ui.accent }},pointer:{{ .R.ui.accent }}
+--color=marker:{{ .R.ui.accent_alt }},spinner:{{ .R.ui.accent_alt }}
+--color=ghost:{{ .R.ui.fg_muted }},disabled:{{ .R.ui.fg_muted }}
+
+# Everything that is not an answer.
+--color=info:{{ .R.ui.fg_dim }},header:{{ .R.ui.fg_dim }},footer:{{ .R.ui.fg_dim }},label:{{ .R.ui.fg_dim }}
+--color=border:{{ .R.ui.border }},separator:{{ .R.ui.border }},scrollbar:{{ .R.ui.border }}
